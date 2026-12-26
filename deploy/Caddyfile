@@ -1,0 +1,4 @@
+# Caddy gets a free HTTPS certificate automatically. Point your domain's DNS at the server first.
+tasks.example.com {
+    reverse_proxy 127.0.0.1:8765
+}

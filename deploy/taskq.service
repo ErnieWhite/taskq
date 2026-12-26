@@ -1,0 +1,16 @@
+[Unit]
+Description=taskq server
+After=network.target
+
+[Service]
+User=taskq
+Environment=TASKQ_DB=/var/lib/taskq/taskq.db
+ExecStart=/usr/bin/python3 /opt/taskq/taskq_server.py serve --host 127.0.0.1 --port 8765
+Restart=on-failure
+StateDirectory=taskq
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/taskq
+
+[Install]
+WantedBy=multi-user.target
